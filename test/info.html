@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MBBS, BDS &amp; B.Sc. Nursing Institute Directory | Meraki</title>
+    <link rel="stylesheet" href="info.css?v=20261202-14">
+    <script src="bds-data.js?v=20261113-1" defer></script>
+    <script src="bsc-nursing-data.js?v=20261113-1" defer></script>
+    <script src="mbbs-workbook-data.js?v=20261203-1" defer></script>
+    <script src="institute-data.js?v=20261102" defer></script>
+    <script src="jspdf.umd.min.js?v=20261202-14" defer></script>
+    <script src="jspdf.plugin.autotable.min.js?v=20261202-14" defer></script>
+    <script src="script.js?v=20261203-1" defer></script>
+</head>
+<body>
+    <header class="site-header" id="top">
+        <div class="site-header__inner">
+            <a class="site-brand" href="#top" aria-label="Meraki home">
+                <img src="https://merakiedu.in/images/meraki%20logo.png" alt="Meraki School of Higher Education">
+            </a>
+            <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="site-nav">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            </button>
+            <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+                <a href="home.html">Home</a>
+                <a href="#directory-program">Find institutes</a>
+                <a class="site-nav__contact" href="#contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="institute-directory">
+        <section class="institute-picker" aria-labelledby="picker-title">
+            <span class="institute-picker__kicker">Institute directory</span>
+            <h1 id="picker-title">Find your <em>institute.</em></h1>
+            <p class="institute-picker__intro">Choose a program to explore MCC-listed institutes and official institute profiles.</p>
+            <ul class="institute-picker__highlights" aria-label="Directory features">
+                <li><span aria-hidden="true">01</span> Browse by program</li>
+                <li><span aria-hidden="true">02</span> Filter by state</li>
+                <li><span aria-hidden="true">03</span> Open institute details</li>
+            </ul>
+            <form class="institute-picker__form" id="institute-picker-form">
+                <div class="institute-picker__field">
+                    <label for="directory-program">Program</label>
+                    <select id="directory-program" name="program" required>
+                        <option value="MBBS" selected>MBBS</option>
+                        <option value="BDS">BDS</option>
+                        <option value="BScNursing">B.Sc. Nursing</option>
+                    </select>
+                </div>
+                <div class="institute-picker__field" id="category-field">
+                    <label for="institute-type">University / institute type</label>
+                    <select id="institute-type" name="institute-type" required>
+                        <option value="">Choose a category</option>
+                        <option value="All">All institutes</option>
+                        <option value="AIC">All India except Central University</option>
+                        <option value="CUN">Central University</option>
+                        <option value="DUN">Deemed University</option>
+                        <option value="ESI">Employees State Insurance Scheme</option>
+                        <option value="AMS">All India Institute of Medical Sciences (AIIMS)</option>
+                        <option value="JIP">Jawaharlal Institute of Postgraduate Medical Education and Research (JIPMER)</option>
+                    </select>
+                </div>
+                <button class="institute-picker__submit" type="submit">Find institutes <span aria-hidden="true">→</span></button>
+            </form>
+                <details class="workbook-reference" id="mbbs-workbook-reference" hidden>
+                    <summary>MBBS counselling authorities &amp; round reference</summary>
+                    <div class="workbook-reference__content">
+                        <section>
+                            <h2>State counselling authorities</h2>
+                            <div class="workbook-table-wrap">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th scope="col">S.No.</th>
+                                            <th scope="col">State</th>
+                                            <th scope="col">Counselling authority</th>
+                                            <th scope="col">Registration</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="mbbs-counselling-authorities"></tbody>
+                                </table>
+                            </div>
+                        </section>
+                        <section>
+                            <h2>Round cut-off reference</h2>
+                            <div class="workbook-table-wrap">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th scope="col">State</th>
+                                            <th scope="col">1st round</th>
+                                            <th scope="col">2nd round</th>
+                                            <th scope="col">3rd round</th>
+                                            <th scope="col">Stray 1</th>
+                                            <th scope="col">Stray 2</th>
+                                            <th scope="col">Stray 3</th>
+                                            <th scope="col">Stray 4</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="mbbs-cutoff-reference"></tbody>
+                                </table>
+                            </div>
+                        </section>
+                    </div>
+                </details>
+            <section class="institute-results" id="institute-results" aria-live="polite" hidden>
+                <h2 class="institute-results__heading" id="institute-results-heading"></h2>
+                <p class="institute-results__status" id="institute-results-status" role="status"></p>
+                <div class="profile-filters" id="profile-filters" hidden>
+                    <div class="profile-filters__field">
+                        <label for="profile-search">Search by institute or address</label>
+                        <input id="profile-search" type="search" autocomplete="off" placeholder="e.g. dental college, Kerala">
+                    </div>
+                    <div class="profile-filters__field">
+                        <span class="profile-filters__label">Filter by states</span>
+                        <details class="profile-state-dropdown" id="profile-state-dropdown">
+                            <summary id="profile-state-summary">All states</summary>
+                            <div class="profile-state-options" id="profile-state-options" aria-label="Filter institutes by state"></div>
+                        </details>
+                    </div>
+                </div>
+                <section class="enquiry-selection preference-list" aria-labelledby="preference-list-title">
+                    <div class="preference-list__header">
+                        <h3 class="preference-list__heading" id="preference-list-title">
+                            My preference list <span id="preference-list-count">0 selected</span>
+                        </h3>
+                        <button class="preference-list__download" id="preference-list-download" type="button" aria-label="Download my preference list as PDF">
+                            <span aria-hidden="true">PDF</span> Download list
+                        </button>
+                    </div>
+                    <p id="preference-list-empty">No universities selected yet. Select universities from the results to add them here.</p>
+                    <ul id="preference-list-items" aria-live="polite"></ul>
+                </section>
+                <p class="profile-source-note" id="profile-source-note" hidden>
+                    MCC NEET UG Counselling 2025 listing, reproduced as published. Confirm each institute's current course availability and details on the
+                    <a href="https://mcc.admissions.nic.in/Counseling/Report/ViewInstituteProfileDynamic.aspx?agencyid=140&amp;boardid=140032521" target="_blank" rel="noopener noreferrer">official MCC website</a>.
+                </p>
+                <div class="institute-results__list" id="institute-results-list"></div>
+            </section>
+        </section>
+    </main>
+    <dialog class="institute-dialog" id="institute-dialog" aria-labelledby="institute-dialog-title">
+        <div class="institute-dialog__header">
+            <h2 id="institute-dialog-title"></h2>
+            <button class="institute-dialog__close" type="button" aria-label="Close university details">×</button>
+        </div>
+        <div class="institute-dialog__content" id="institute-dialog-content"></div>
+    </dialog>
+    <dialog class="enquiry-dialog" id="enquiry-dialog" aria-labelledby="enquiry-dialog-title">
+        <div class="enquiry-dialog__header">
+            <div>
+                <span class="enquiry-dialog__kicker">Student enquiry</span>
+                <h2 id="enquiry-dialog-title">Tell us about yourself</h2>
+            </div>
+            <button class="institute-dialog__close" id="enquiry-dialog-close" type="button" aria-label="Close enquiry form">×</button>
+        </div>
+        <form class="enquiry-form" id="enquiry-form">
+            <p class="enquiry-dialog__notice">This form is a preview; your details will not be sent or saved.</p>
+            <section class="enquiry-selection" aria-labelledby="enquiry-selection-title">
+                <h3 id="enquiry-selection-title">Selected universities</h3>
+                <p id="enquiry-selection-empty">Select one or more universities using the checkboxes in the results.</p>
+                <ul id="enquiry-selection-list" aria-live="polite"></ul>
+            </section>
+            <fieldset class="enquiry-fields">
+                <legend>Student details</legend>
+                <label class="enquiry-field">
+                    <span>Student name *</span>
+                    <input name="studentName" type="text" autocomplete="name" required>
+                </label>
+                <label class="enquiry-field">
+                    <span>Student phone *</span>
+                    <input name="studentPhone" type="tel" autocomplete="tel" required>
+                </label>
+                <label class="enquiry-field">
+                    <span>Student email</span>
+                    <input name="studentEmail" type="email" autocomplete="email">
+                </label>
+                <label class="enquiry-field">
+                    <span>Student state</span>
+                    <input name="studentState" type="text" autocomplete="address-level1">
+                </label>
+            </fieldset>
+            <fieldset class="enquiry-fields">
+                <legend>Parent / guardian details</legend>
+                <label class="enquiry-field">
+                    <span>Parent / guardian name *</span>
+                    <input name="parentName" type="text" autocomplete="off" required>
+                </label>
+                <label class="enquiry-field">
+                    <span>Parent / guardian phone *</span>
+                    <input name="parentPhone" type="tel" autocomplete="off" required>
+                </label>
+                <label class="enquiry-field enquiry-field--full">
+                    <span>Parent / guardian email</span>
+                    <input name="parentEmail" type="email" autocomplete="off">
+                </label>
+            </fieldset>
+            <label class="enquiry-field">
+                <span>Message</span>
+                <textarea name="message" rows="4" placeholder="How can we help?"></textarea>
+            </label>
+            <p class="enquiry-form__status" id="enquiry-form-status" role="status" aria-live="polite"></p>
+            <button class="enquiry-form__submit" id="enquiry-form-submit" type="submit" disabled>Submit enquiry</button>
+        </form>
+    </dialog>
+    <button class="floating-enquiry-trigger" id="floating-enquiry-trigger" type="button" aria-haspopup="dialog" aria-controls="enquiry-dialog">
+        Raise enquiry <span id="enquiry-selection-count">0</span>
+    </button>
+    <footer class="site-footer" id="contact">
+        <div class="site-footer__inner">
+            <div class="site-footer__brand">
+                <a href="#top" class="footer-wordmark">meraki</a>
+                <p>School of Higher Education</p>
+                <span>Medical science · MBBS &amp; BDS</span>
+            </div>
+            <nav class="site-footer__links" aria-label="Footer navigation">
+                <h2>Explore this page</h2>
+                <a href="#directory-program">Find institutes</a>
+                <a href="#top">Back to top</a>
+            </nav>
+            <address class="site-footer__contact">
+                <h2>Contact Meraki</h2>
+                <p>Meraki School of Higher Education<br>Aggarwal Prestige Mall, 5th Floor, 512<br>Road No. 44, Rani Bagh, Pitampura<br>Delhi 110034</p>
+                <a href="tel:+919910468238">+91 9910 468 238</a>
+                <a href="mailto:contact@merakiedu.in">contact@merakiedu.in</a>
+            </address>
+        </div>
+        <div class="site-footer__bottom">
+            <span>Meraki School of Higher Education</span>
+            <a href="#top">Back to top ↑</a>
+        </div>
+        
+    </footer>
+</body>
+</html>
